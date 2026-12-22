@@ -140,9 +140,9 @@ function winLv(m){if(st!=='play')return;msg=m;S.win();for(let i=0;i<3;i++)burst(
 const pick=(a)=>a[(fails[lv])%a.length];
 
 const LV=[
- {n:'SEGUI LA LINEA',h:'TRASCINA IL DITO: LA LAMA SI MUOVE CON TE. RESTA SUL TRACCIATO.',w:'HAI 3 LAME. NON SPRECARLE.',s:'TAGLIO PULITO!',s2:'ORA NON SPRECARE CARTONE.'},
- {n:'NESTING',h:'TRASCINA SUL FOGLIO E LASCIA. TOCCA PER RUOTARE.',w:'12 PEZZI, UN SOLO SCARTO.',s:'NESTING APPROVATO!',s2:'IN MAGAZZINO PIANGONO DI GIOIA.'},
- {n:'IL PREVENTIVO',h:'TIENI PREMUTO E SCORRI PER TAGLIARE. RITAGLIA IL 70% DEL FOGLIO.',w:'PROTEGGI IL TAGLIO APERTO.',s:'PREVENTIVO APPROVATO!',s2:'NON ERA MAI SUCCESSO PRIMA.'}];
+ {n:'SEGUI LA LINEA',h:'TRASCINA LU DITU: LA LAMA TE SEGUE. RESTA SU LA LINEA.',w:'CIAI 3 LAME. NUN LE BUTTÀ.',s:'GANZO! TAJU PULITU!',s2:'MO\' NUN SPRECÀ LU CARTONE.'},
+ {n:'NESTING',h:'TRASCINA LU PEZZU SU LU FOJU E LASCIA. TOCCA PE\' GIRALLU.',w:'12 PEZZI, \'N SCARTU SOLU.',s:'GANZO! \'NCASTRATI TUTTI!',s2:'\'N MAGAZZINO PIAGNONO DE GIOIA.'},
+ {n:'LU PREVENTIVU',h:'TENI PREMUTU E SCORRI PE\' TAJÀ. RITAJA LU 70% DE LU FOJU.',w:'NUN FATTE TOCCÀ LU TAJU.',s:'PREVENTIVU APPROVATU!',s2:'NUN ERA MAI SUCCESSU PRIMA.'}];
 
 /* ===== LIVELLO 1: segui la linea ===== */
 const WP=[[0,0],[90,0],[150,28],[215,-24],[280,12],[335,44],[400,-36],[455,-10],[535,-10],[580,36],[620,2],[655,2],[705,-46],[745,16],[790,16],[830,50],[880,-18],[1000,-18],[1035,26],[1065,-4],[1095,36],[1135,-40],[1165,-5],[1198,32],[1230,-10],[1258,26],[1290,-30],[1316,2],[1342,-28],[1368,18],[1392,-12],[1416,20],[1440,0],[1700,0]];
@@ -159,7 +159,7 @@ const L1={
   if(Math.abs(e)>L1.tol(t)*Math.sqrt(1+m*m)&&L.inv<=0){L.off+=dt;if(Math.random()<dt*40)parts.push({x:90+L.x,y:L1.by(),vx:(Math.random()-.5)*80,vy:-40,l:.3,c:C.re})}else L.off=Math.max(0,L.off-dt*.7);
   for(let i=0;i<2;i++)if(L.w===i&&t>VAC[i][0]-.95){L.w++;S.warn()}
   if(L.off>.35*(1+mercy()*2)){if(--L.bl>0){L.off=0;L.inv=1.6;L.nt=1.3;L.x=lineX(s)+sh;S.bad();shake=.2;burst(90+L.x,L1.by(),14,[C.re,C.wh,C.kr]);return}const v=VAC.some(q=>t>q[0]&&t<q[0]+1.2);
-   lose(v?'ASPIRA, MA NON TRATTIENE.':t>20?pick(['MANCAVA COSÌ POCO. COME SEMPRE IN CANTIERE.','COMPLIMENTI: HAI INVENTATO I CORIANDOLI.','LO ZIGZAG ERA NEL DISEGNO. IL TUO NO.']):pick(['DRITTO COME UNA STRADA DI MONTAGNA.','TRANQUILLO, LO VENDIAMO COME PEZZO UNICO.','LA LAMA ERA NUOVA. ERA.','IL CARTONE HA CHIESTO IL TRASFERIMENTO.','CON LE FORBICI VENIVA MEGLIO.']),90+L.x,L1.by())}
+   lose(v?'LU VUOTU \'N TENE. E MANCO TU.':t>20?pick(['MANCAVA \'N SOFFIU. COME SEMPRE \'N CANTIERE.','GANZO! HAI \'NVENTATU LI CORIANDOLI.','LU ZIGZAG STAVA SU LU DISEGNU. QUISTU È LU TUU.']):pick(['DRITTU COME LA STRADA DE LE MARMORE.','STA BONU, LU VENNEMO COME PEZZU UNICU.','LA LAMA ERA NOVA. ERA.','LU CARTONE HA CHIESTU LU TRASFERIMENTU A PERUGIA.','CO\' LE FORBICI VENIA MEJO.']),90+L.x,L1.by())}
   if(t>=L1T)winLv(LV[0].s)},
  by:()=>Math.floor(H*.56),
  move(dx){L.x+=dx*1.15},
@@ -202,9 +202,9 @@ const L2={bx:36,by:()=>30+Math.floor((H-300)*.25),
   for(let y=Math.floor(fy)-1;y<=fy+2;y++)for(let x=Math.floor(fx)-1;x<=fx+2;x++){const d=Math.hypot(x-fx,y-fy);if(d<bd&&L2.fits(x,y,p)){bd=d;best=[x,y]}}return best},
  put(){const q=L2.snap();if(!q)return false;for(const p of L2.cells())L.b[(p[1]+q[1])*BWc+p[0]+q[0]]=L.k;L.ok++;S.put();const by=L2.by();for(const p of L2.cells())burst(L2.bx+(p[0]+q[0]+.5)*CS,by+(p[1]+q[1]+.5)*CS,2,[C.kl,C.wh],30);L2.next();return true},
  scrap(why){L.sc++;L.note=why;L.nt=1;S.bad();shake=.15;burst(90,L.y+14,10,[C.kr,C.kd,C.kl]);
-  if(L.sc>L2.max())lose(L.ok>=10?L.ok+' SU 12. QUELLO CHE MANCA ERA PER IL CLIENTE.':pick(['LO SFRIDO È DIVENTATO IL PROGETTO.','TETRIS TI AVEVA AVVERTITO.','IL BANCALE DEGLI SCARTI RINGRAZIA.','COSÌ CI FACCIAMO SOLO SOTTOBICCHIERI.','CON QUESTO NESTING FINIAMO GLI ALBERI.']),90,L2.by()+80);else L2.next()},
- step(dt){L.t+=dt;L.nt=Math.max(0,L.nt-dt);if(L.stuck>0){L.stuck-=dt;if(L.stuck<=0)L2.scrap('NON CI STA!');return}
-  L.pt-=dt;if(L.pt<=0){if(!L2.put())L2.scrap('TROPPO LENTO!')}},
+  if(L.sc>L2.max())lose(L.ok>=10?L.ok+' SU 12. QUILLU CHE MANCA ERA PE\' LU CLIENTE.':pick(['SEMO ARRIATI: MO\' LU SCARTU È LU PROGETTU.','TETRIS TE L\'AVIA DITTU.','LU BANCALE DE LI SCARTI RINGRAZIA.','ACCUCÌ CE FAMO SOLO LI SOTTOBICCHIERI.','CO\' \'STU NESTING FIRNIMO L\'ALBERI.']),90,L2.by()+80);else L2.next()},
+ step(dt){L.t+=dt;L.nt=Math.max(0,L.nt-dt);if(L.stuck>0){L.stuck-=dt;if(L.stuck<=0)L2.scrap('NUN CE STA!');return}
+  L.pt-=dt;if(L.pt<=0){if(!L2.put())L2.scrap('TROPPU LENTU!')}},
  move(dx,dy){const s=L2.size();L.x=Math.max(L2.bx-14,Math.min(L2.bx+BWc*CS+14-s[0]*CS,L.x+dx*1.2));L.y=Math.max(L2.by()-10,Math.min(L2.by()+BHc*CS+30,L.y+dy*1.2))},
  rot(){const a=L2.size();L.r=(L.r+1)%4;const b=L2.size();L.x+=(a[0]-b[0])*CS/2;L.y+=(a[1]-b[1])*CS/2;S.rot()},
  drop(){if(L.y<L2.by()+BHc*CS-6&&!L2.put())S.bad()},
@@ -221,7 +221,7 @@ const L2={bx:36,by:()=>30+Math.floor((H-300)*.25),
   const f=Math.max(0,L.pt/L2.lim(Math.min(11,L.i)));R(bx-2,by+BHc*CS+4,112,4,C.bg);R(bx-1,by+BHc*CS+5,Math.round(110*f),2,f<.3?C.re:C.gn);
   if(L.i<12)T(PN[L.k],90,H-16,C.wh,1);
   if(L.nt>0)TS(L.note,90,by+60,C.re,1,2,C.wh);
-  if(L.stuck>0)TS('NON CI STA!',90,by+60,C.re,1,2,C.wh)}
+  if(L.stuck>0)TS('NUN CE STA!',90,by+60,C.re,1,2,C.wh)}
 };
 
 /* ===== LIVELLO 3: il Preventivo ===== */
@@ -235,7 +235,7 @@ const L3={ax:12,ay:()=>27+Math.floor((H-300)*.25),
   g=o;L3.rub();
   if(!prize){prize=document.createElement('canvas');prize.width=GW*2;prize.height=GH*2;const o2=g;g=prize.getContext('2d');R(0,0,GW*2,GH*2,C.navy);
    for(let i=0;i<24;i++){g.fillStyle=i%2?'#24356a':C.navy;g.beginPath();g.moveTo(78,96);g.lineTo(78+Math.cos(i*.2618)*160,96+Math.sin(i*.2618)*160);g.lineTo(78+Math.cos((i+1)*.2618)*160,96+Math.sin((i+1)*.2618)*160);g.fill()}
-   T('LA VOGLIO',78,24,C.ye,1,2);machine(4,64,.4,.55,true);T('NUOVA!',78,160,C.wh,1,3);g=o2}},
+   T('LA VOJO',78,24,C.ye,1,2);machine(4,64,.4,.55,true);T('NOVA!',78,160,C.wh,1,3);g=o2}},
  rub(){const q=kraft.getContext('2d');for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)if(L.m[y*GW+x]===1)q.clearRect(x*2,y*2,2,2)},
  close(){const seen=new Uint8Array(GW*GH),q=[];for(const e of L.en){const i=(e.y>>1)*GW+(e.x>>1);if(L.m[i]!==1&&!seen[i]){seen[i]=1;q.push(i)}}
   for(const i of L.tr)L.m[i]=1;L.tr=[];
@@ -257,8 +257,8 @@ const L3={ax:12,ay:()=>27+Math.floor((H-300)*.25),
    let nx=e.x+e.vx*sp*dt;if(sol(nx+Math.sign(e.vx)*r,e.y)||sol(nx,e.y)){e.vx=-e.vx}else e.x=nx;
    let ny=e.y+e.vy*sp*dt;if(sol(e.x,ny+Math.sign(e.vy)*r)||sol(e.x,ny)){e.vy=-e.vy}else e.y=ny;
    if(L.cut)for(const i of L.tr){const dx=(i%GW)*2+1-e.x,dy=Math.floor(i/GW)*2+1-e.y;if(dx*dx+dy*dy<r*r){const hx=L3.ax+(i%GW)*2,hy=L3.ay()+Math.floor(i/GW)*2;if(--L.vi>0){for(const j of L.tr)L.m[j]=0;L.tr=[];L.cut=false;L.d=L.want=null;L.hold=false;L.px=L.c0[0];L.py=L.c0[1];L.nt=1.4;S.bad();shake=.25;burst(hx,hy,20,[C.re,C.wh,C.kr]);return}
-     lose(e.k?pick(['L\'IVA. NESSUNO SE L\'ASPETTA MAI.','TUTTO BENE, POI È ARRIVATO IL 22%.']):L.pc>=60?Math.floor(L.pc)+'%. IL CLIENTE VOLEVA '+GOAL+'.':pick(['IL PREVENTIVO TI HA VISTO. E HA AGGIUNTO L\'IVA.','OFFERTA VALIDA FINO A UN SECONDO FA.','TRASPORTO E SBALLAGGIO ESCLUSI.','TI RICHIAMA IL COMMERCIALE.']),L3.ax+(i%GW)*2,L3.ay()+Math.floor(i/GW)*2);return}}}
-  if(L.t>=L3T)lose(L.pc>=60?Math.floor(L.pc)+'%. IL CLIENTE VOLEVA '+GOAL+'.':'LA FIERA APRIVA STAMATTINA.',90,L3.ay()+100)},
+     lose(e.k?pick(['L\'IVA. \'N SE L\'ASPETTA MAI NISCIUNU.','TUTTU BENE, POI È ARRIATU LU 22%.']):L.pc>=60?Math.floor(L.pc)+'%. LU CLIENTE NE VOLIA '+GOAL+'.':pick(['LU PREVENTIVU T\'HA VISTU. E CIÀ MESSU L\'IVA.','OFFERTA BONA FINO A \'N SECONDU FA.','TRASPORTU E SBALLAGGIU ESCLUSI.','TE RICHIAMA LU COMMERCIALE. CE VÒLE \'NA VORDA.']),L3.ax+(i%GW)*2,L3.ay()+Math.floor(i/GW)*2);return}}}
+  if(L.t>=L3T)lose(L.pc>=60?Math.floor(L.pc)+'%. LU CLIENTE NE VOLIA '+GOAL+'.':'LA FIERA APRIA STAMATTINA.',90,L3.ay()+100)},
  time:()=>L3T-L.t,
  draw(){const ax=L3.ax,ay=L3.ay();R(-OX,22,VW,H-22,C.navy);R(ax-3,ay-3,GW*2+6,GH*2+6,C.bg);R(ax-2,ay-2,GW*2+4,GH*2+4,L.fl>0?C.ye:C.lg);
   g.drawImage(prize,ax,ay);g.drawImage(kraft,ax,ay);
@@ -277,14 +277,14 @@ const LL=[L1,L2,L3];
 const HAND=['...kk.......','..kssk......','..kssk......','..kssk......','..ksskkk....','..ksskskkk..','kkksskskssk.','kssssssssssk','.kssssssssk.','..ksssssssk.','...kssssssk.','...kkkkkkkk.'];
 const seen=[0,0,0];let D=null;
 const DM=[
- {d:12,c:[[0,'IL FOGLIO SCORRE DA SOLO.'],[2.6,'TRASCINA IL DITO DI LATO: LA LAMA TI SEGUE.'],[5.6,'TIENILA SULLA STRISCIA CHIARA.'],[8,'SE ESCI, LA LAMA SI ROMPE. NE HAI 3.']],
+ {d:12,c:[[0,'LU FOJU SCORRE DA SOLU.'],[2.6,'TRASCINA LU DITU DE LATU: LA LAMA TE SEGUE.'],[5.6,'TENILA SU LA STRISCIA CHIARA.'],[8,'SE VAI FORI, LA LAMA SE ROMPE. CE N\'HAI 3.']],
   f(dt){L1.step(dt);const o=D.t>8&&D.t<9.4&&L.bl===3?Math.min(1,(D.t-8)*3)*22:0;L.x=lineX(dist(L.t))+shift(L.t)-o;D.x=90+L.x;D.y=L1.by()+42;D.p=1}},
- {d:11.5,c:[[0,'TOCCA LO SCHERMO PER RUOTARE IL PEZZO.'],[1.5,'TRASCINALO SUL FOGLIO.'],[2.8,'LASCIALO: SI INCASTRA DA SOLO.'],[6.2,'RIEMPI TUTTO SENZA LASCIARE BUCHI.'],[9,'PUOI BUTTARE UN PEZZO SOLO.']],
+ {d:11.5,c:[[0,'TOCCA LU SCHERMU PE\' GIRÀ LU PEZZU.'],[1.5,'TRASCINALU SU LU FOJU.'],[2.8,'LASCIALU: S\'INCASTRA DA SOLU.'],[6.2,'RIEMPI TUTTU SENZA LASCIÀ BUCHI.'],[9,'NE PÒI BUTTÀ UNU SOLU.']],
   f(dt){const G=[[1,0,0],[0,1,0],[1,4,0]];L.pt=Math.max(L.pt-dt,3);if(D.k===undefined){D.k=0;D.u=0}const q=G[D.k];if(!q){D.p=0;return}
    D.u+=dt;const u=D.u;D.p=(u>.7&&u<.9)||(u>1.3&&u<2.8)?1:0;if(u>.8&&L.r!==q[0]){L2.rot()}
    if(u>1.3){if(!D.o)D.o=[L.x,L.y];const v=Math.min(1,(u-1.3)/1.3),e=v*v*(3-2*v);L.x=D.o[0]+(L2.bx+q[1]*CS-D.o[0])*e;L.y=D.o[1]+(L2.by()+q[2]*CS-D.o[1])*e}
    const z=L2.size();D.x=L.x+z[0]*CS/2;D.y=L.y+z[1]*CS+4;if(u>2.9){L2.put();D.k++;D.u=0;D.o=null}}},
- {d:12,c:[[0,'TIENI PREMUTO E SCORRI: LA LAMA PARTE.'],[2.4,'CAMBIA DIREZIONE SENZA ALZARE IL DITO.'],[3.8,'TORNA SUL BORDO: IL PEZZO È TUO! ARRIVA AL 70%.'],[7,'SE TOCCA IL TAGLIO ROSSO, PERDI UNA LAMA.']],
+ {d:12,c:[[0,'TENI PREMUTU E SCORRI: LA LAMA PARTE.'],[2.4,'CAMBIA DIREZIONE SENZA ALZÀ LU DITU.'],[3.8,'TORNA SU LU BORDU E LU PEZZU È TUU! TE SERVE 70%.'],[7,'SE TOCCA LU TAJU ROSCIU, PERDI \'NA LAMA.']],
   f(dt){const t=D.t,e=L.en[0];e.a=0;e.vx=e.vy=0;if(t<8){e.x=50+18*Math.sin(t*1.5);e.y=60+8*Math.sin(t*2.3)}else{e.x+=(100-e.x)*dt*2.2;e.y+=(68-e.y)*dt*2.2}
    let w=null;if(t>1.2&&t<2.5)w=[0,-1];else if(t>=2.5&&t<4&&!D.c1)w=[1,0];else if(t>7&&t<7.4)w=[0,-1];else if(t>=7.4&&L.vi===2)w=[-1,0];
    if(L.pc>5)D.c1=1;L.want=w;L.hold=!!w;if(w!==D.w&&String(w)!==String(D.w)){D.w=w;D.v=0;if(w&&!D.bx){D.bx=78;D.by=L3.ay()+178}}
@@ -293,9 +293,9 @@ function demo(){seen[lv]=1;parts=[];LL[lv].init();D={t:0,x:90,y:H-90,p:0};go('de
 function drawDemo(){const m=DM[lv],done=D.t>=m.d;
   if(!done){if(D.p){const q=6+(Math.floor(T0*8)%2);R(D.x-q,D.y-1,2,2,C.ye);R(D.x+q-1,D.y-1,2,2,C.ye);R(D.x-1,D.y-q,2,2,C.ye)}spr(HAND,PAL,D.x-4,D.y+(D.p?0:3))}
   let c='';for(const q of m.c)if(D.t>=q[0])c=q[1];const l=wrapT(c,26),y=H-50;box(6,y,168,46,C.navy,C.ye);l.forEach((q,i)=>T(q,90,y+6+i*11+(l.length<3?4:0),C.wh,1));
-  T(done?'':'TOCCA PER SALTARE',90,y+37,C.gr,1);
+  T(done?'':'TOCCA PE\' SALTÀ',90,y+37,C.gr,1);
   if(Math.floor(T0*3)%2||done){R(58,25,64,12,C.bg);T('ESEMPIO',90,28,C.ye,1)}
-  if(done){const Y=Math.floor(H*.36);box(8,Y,164,50,C.bg,C.gn);TS('TOCCA A TE!',90,Y+10,C.gn,1,2);blink('TOCCA PER INIZIARE',Y+34)}}
+  if(done){const Y=Math.floor(H*.36);box(8,Y,164,50,C.bg,C.gn);TS('DAJE MO\'!',90,Y+10,C.gn,1,2);blink('TOCCA PE\' COMINCIÀ',Y+34)}}
 
 /* ---------- input ---------- */
 const keys={l:0,r:0,u:0,d:0};let pt=null;
@@ -335,12 +335,12 @@ addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=0;if(lv===2&&L&&!L.c
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st==='play')paused=true;pt=null;keys.l=keys.r=keys.u=keys.d=0;if(AC)AC.suspend().catch(()=>{})}else{last=0;if(AC)AC.resume().catch(()=>{})}});
 
 /* ---------- schermate ---------- */
-const STORY=['LORENZO HA SCRITTO LA LETTERINA A BABBO NATALE:\n\n"VOGLIO UNA KONGSBERG NUOVA."','BABBO NATALE HA CHIESTO UN PREVENTIVO.\n\nORA È IN CASSA INTEGRAZIONE CON LE RENNE.','RESTA UN SOLO MODO PER AVERLA:\n\nVINCERLA.\n\nTRE LIVELLI. DUE MINUTI. NESSUNO CI È MAI RIUSCITO.','IN ALTO VEDI LE TUE LAME: SONO LE VITE.\n\nPRIMA DI OGNI LIVELLO C\'È UN ESEMPIO.\n\nGUARDA IL DITO E POI TOCCA A TE.'];
-const FL=['HAI VINTO','LORENZO!'],FPX=[];FL.forEach((s,k)=>{const o=glyphs(s).map(p=>[p[0]*(1)+(98-s.length*6)/2|0,p[1]+7+k*15]);o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);FPX.push(...o)});
+const STORY=['LORENZO HA SCRITTU LA LETTERINA A BABBO NATALE:\n\n"VOJO \'NA KONGSBERG NOVA."','BABBO NATALE HA CHIESTU LU PREVENTIVU.\n\nMO\' STA \'N CASSA INTEGRAZIONE CO\' LE RENNE.','QUI SEMO ARRIATI: SE LA VOLI, TE LA DEVI VINCE.\n\nTRE LIVELLI. DUE MINUTI.\n\nMO\' TE VOJO VEDÉ.','LE LAME LÀ SOPRA SO\' LE VITE TUE.\n\nPRIMA DE OGNI LIVELLO CE STA L\'ESEMPIO.\n\nGUARDA LU DITU E POI TOCCA A TE.'];
+const FL=['HAI VINTU','LORÈ!'],FPX=[];FL.forEach((s,k)=>{const o=glyphs(s).map(p=>[p[0]*(1)+(98-s.length*6)/2|0,p[1]+7+k*15]);o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);FPX.push(...o)});
 const FIN_END=13;let finS=0;
 function drawFinal(){const t=stT;bg();const my=Math.floor(H*.36);
   if(t<finS)finS=0;
-  if(t<2.4){T('E ORA...',90,my-50,C.wh,1,2);if(Math.floor(t*14)!==Math.floor((t-1/60)*14))S.drum()}
+  if(t<2.4){T('E MO\'...',90,my-50,C.wh,1,2);if(Math.floor(t*14)!==Math.floor((t-1/60)*14))S.drum()}
   const lift=Math.max(0,Math.min(1,(t-2.4)/1.1));
   if(t>2.4){for(let i=0;i<16;i++){const a=i*.3927+t*.25;g.fillStyle=i%2?'#1a2548':'#131a33';g.beginPath();g.moveTo(90,my+34);g.lineTo(90+Math.cos(a)*400,my+34+Math.sin(a)*400);g.lineTo(90+Math.cos(a+.2)*400,my+34+Math.sin(a+.2)*400);g.fill()}}
   const n=Math.max(0,Math.min(FPX.length,Math.floor((t-4)*32))),c=n>0&&n<FPX.length?FPX[n]:null;
@@ -350,31 +350,31 @@ function drawFinal(){const t=stT;bg();const my=Math.floor(H*.36);
   if(finS<1&&t>2.4){finS=1;S.fan()}
   if(t>3.4&&t<9&&Math.random()<.35)parts.push({x:Math.random()*180,y:-2,vx:(Math.random()-.5)*20,vy:40,l:4,c:[C.ye,C.re,C.gn,C.bl,C.or,C.wh][Math.random()*6|0],f:1});
   if(t>3.4)TS('È TUA!',90,24,Math.floor(t*4)%2?C.ye:C.wh,1,4,C.re);
-  if(t>9.5){T('KONGSBERG IN PIXEL',90,my+92,C.ye,1);T('MODELLO UNICO AL MONDO',90,my+104,C.wh,1)}
-  if(t>11){T('CONSEGNA PREVISTA:',90,my+124,C.lg,1);T('APPENA FINISCI DI PAGARLA',90,my+136,C.lg,1)}
-  if(t>FIN_END){box(12,my+152,156,18,C.navy,C.ye);T('VINTA IN '+fin.tries+(fin.tries===1?' TENTATIVO':' TENTATIVI'),90,my+158,C.ye,1);if(Math.floor(T0*2)%2)T('TOCCA PER RIGIOCARE',90,Math.min(H-12,my+182),C.wh,1)}}
+  if(t>9.5){T('KONGSBERG \'N PIXEL',90,my+92,C.ye,1);T('A TERNI CE L\'HAI SOLO TU',90,my+104,C.wh,1)}
+  if(t>11){T('T\'ARRIVA QUANNO',90,my+124,C.lg,1);T('HAI FIRNITU DE PAGALLA',90,my+136,C.lg,1)}
+  if(t>FIN_END){box(12,my+152,156,18,C.navy,C.ye);T('VINTA \'N '+fin.tries+(fin.tries===1?' TENTATIVO':' TENTATIVI'),90,my+158,C.ye,1);if(Math.floor(T0*2)%2)T('TOCCA PE\' RIGIOCÀ',90,Math.min(H-12,my+182),C.wh,1)}}
 function blink(s,y){if(Math.floor(T0*2.2)%2)T(s,90,y,C.ye,1)}
 function draw(){
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;let sx=0,sy=0;if(shake>0){sx=(Math.random()*5-2)|0;sy=(Math.random()*5-2)|0}
   g.fillStyle=C.bg;g.fillRect(0,0,VW,H);g.translate(OX+sx,sy);
   if(st==='title'){bg();const y=Math.floor(H*.1);TS('KONGSBERG',90,y,C.wh,1,3,'#7a3316');TS('QUEST',90,y+28,C.ye,1,5,'#7a0f2e');T('UN TAGLIO SOPRA TUTTI',90,y+74,C.kl,1);
    const p=(T0*.25)%2,q=(T0*.9)%2;machine(7,y+94,p>1?2-p:p,q>1?2-q:q,true);
-   blink(lv>0?'TOCCA: RIPRENDI DAL LIV. '+(lv+1):'TOCCA PER INIZIARE',y+192);T('1 GETTONE = 1 REGALO',90,y+210,C.gr,1);T('GIOCO REGALO NON UFFICIALE',90,H-10,'#4a4a58',1)}
+   blink(lv>0?'TOCCA: RIPIJA DAL LIV. '+(lv+1):'TOCCA PE\' COMINCIÀ',y+192);T('1 GETTONE = 1 REGALO',90,y+210,C.gr,1);T('GIOCO REGALO NON UFFICIALE',90,H-10,'#4a4a58',1)}
   else if(st==='story'){bg();const y=Math.floor(H*.16);box(8,y,164,150,C.navy,C.wh);const s=STORY[storyI].toUpperCase(),n=Math.floor(stT*45);
    let c=0,yy=y+14;for(const l of wrapT(s,25)){const k=Math.max(0,Math.min(l.length,n-c));if(k)T(l.slice(0,k)+(k<l.length?' '.repeat(l.length-k):''),90,yy,C.wh,1);c+=l.length;yy+=12}
-   if(storyI===1)spr(PRE,PAL,82,y+124+(Math.floor(T0*4)%2));spr(LOR,PAL,82,y+166+(Math.floor(T0*3)%2));blink('TOCCA PER CONTINUARE',y+206)}
+   if(storyI===1)spr(PRE,PAL,82,y+124+(Math.floor(T0*4)%2));spr(LOR,PAL,82,y+166+(Math.floor(T0*3)%2));blink('TOCCA PE\' ANNÀ AVANTI',y+206)}
   else if(st==='card'){bg();const y=Math.floor(H*.12),d=LV[lv];TS('LIVELLO '+(lv+1),90,y,C.ye,1,3,C.re);T(d.n,90,y+34,C.wh,1,d.n.length>14?1:2);
    box(8,y+58,164,78,C.navy,C.lg);let q=para(d.h,90,y+68,C.wh,25);T(d.w,90,y+122,C.ye,1);
    if(lv===2)spr(PRE,PAL,82,y+148+(Math.floor(T0*4)%2));else spr(LOR,PAL,82,y+144+(Math.floor(T0*3)%2));
-   blink(seen[lv]?'TOCCA PER TAGLIARE':'TOCCA: GUARDA L\'ESEMPIO',y+184);T('TENTATIVI: '+tries,90,y+200,C.gr,1)}
+   blink(seen[lv]?'TOCCA PE\' TAJÀ':'TOCCA: GUARDA L\'ESEMPIO',y+184);T('TENTATIVI: '+tries,90,y+200,C.gr,1)}
   else if(st==='final'){drawFinal()}
   else{LL[lv].draw();R(-OX,0,VW,22,C.bg);R(-OX,21,VW,1,C.ye);T('LIV '+(lv+1),4,7,C.ye);const t=Math.max(0,LL[lv].time());T(t.toFixed(1),90,4,t<5&&lv!==1?C.re:C.wh,1,2);const nv=lv===0?L.bl:lv===1?L2.max()+1-L.sc:L.vi,mv=lv===0?3:lv===1?2:2;for(let i=0;i<Math.max(nv,mv);i++){const X=124+i*11,on=i<nv;R(X,5,7,7,on?C.or:C.ink);R(X+1,6,5,2,on?C.kl:C.ink);R(X+2,12,3,3,on?C.lg:C.ink);R(X+2,15,2,1,on?C.wh:C.ink)}
    if(st==='demo')drawDemo()}
   for(const p of parts)R(p.x,p.y,p.f?2:1+(p.l>.5),p.f?3:1+(p.l>.5),p.c);
   if(st==='dead'){if(dieAt&&stT<.6){const r=10+stT*40;for(let i=0;i<12;i++)R(dieAt[0]+Math.cos(i*.5236)*r,dieAt[1]+Math.sin(i*.5236)*r,2,2,C.wh)}
-   if(stT>.3){const l=wrapT(msg,24),h=58+l.length*12,y=Math.floor(H*.3);box(8,y,164,h,C.bg,C.re);TS('SCARTO!',90,y+10,C.re,1,2);l.forEach((s,i)=>T(s,90,y+32+i*12,C.wh,1));blink('TOCCA E RIPROVA',y+h-14);box(30,28,120,18,C.navy,C.lg);T('RIVEDI L\'ESEMPIO',90,34,C.wh,1)}}
-  if(st==='clear'){const y=Math.floor(H*.3);box(8,y,164,80,C.bg,C.gn);T(msg,90,y+14,C.gn,1);para(LV[lv].s2,90,y+32,C.wh,25);if(stT>1)blink('TOCCA PER CONTINUARE',y+64)}
-  if(paused){box(20,H*.4|0,140,40,C.bg,C.ye);T('PAUSA CAFFÈ',90,(H*.4|0)+10,C.wh,1);T('TOCCA PER RIPRENDERE',90,(H*.4|0)+24,C.ye,1)}
+   if(stT>.3){const l=wrapT(msg,24),h=58+l.length*12,y=Math.floor(H*.3);box(8,y,164,h,C.bg,C.re);TS('SCARTU!',90,y+10,C.re,1,2);l.forEach((s,i)=>T(s,90,y+32+i*12,C.wh,1));blink('TOCCA E ARPROVA',y+h-14);box(30,28,120,18,C.navy,C.lg);T('ARVEDI L\'ESEMPIO',90,34,C.wh,1)}}
+  if(st==='clear'){const y=Math.floor(H*.3);box(8,y,164,80,C.bg,C.gn);T(msg,90,y+14,C.gn,1);para(LV[lv].s2,90,y+32,C.wh,25);if(stT>1)blink('TOCCA PE\' ANNÀ AVANTI',y+64)}
+  if(paused){box(20,H*.4|0,140,40,C.bg,C.ye);T('PAUSA CAFFÈ',90,(H*.4|0)+10,C.wh,1);T('TOCCA PE\' RIPIJÀ',90,(H*.4|0)+24,C.ye,1)}
   // altoparlante
   R(164,8,3,5,C.lg);R(167,6,2,9,C.lg);if(mute){R(171,8,5,1,C.re);R(171,12,5,1,C.re)}else{R(171,8,1,5,C.lg);R(173,6,1,9,C.lg)}
 }
